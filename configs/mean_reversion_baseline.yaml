@@ -1,0 +1,30 @@
+strategy:
+  name: "ShortTermReversal_Baseline"
+  factor:
+    name: "short_term_reversal"
+    params:
+      lookback_period: 5
+      winsorize_bounds: [0.01, 0.99]
+      zscore_transform: true
+      rank_transform: false
+  portfolio:
+    weighting: "equal"
+    long_short: true
+    quantiles: 5
+    gross_exposure: 1.0
+    max_position_size: 0.10
+    rebalance_frequency: 5
+  costs:
+    commission_bps: 1.0
+    bid_ask_spread_bps: 2.0
+    slippage_bps: 5.0
+    impact_gamma: 0.0
+  execution:
+    execution_lag: 1
+
+validation:
+  method: "walk_forward"
+  train_window: 756
+  validation_window: 126
+  test_window: 126
+  step_size: 126
