@@ -1,0 +1,24 @@
+study:
+  title: "Empirical Factor Performance — Cross-Sectional Momentum vs Short-Term Reversal"
+  hypothesis: "Cross-sectional momentum provides persistent positive alpha over 1-12 month horizons, while short-term reversal generates high gross return but suffers severe decay under realistic transaction costs."
+  data:
+    num_assets: 50
+    num_days: 1260
+    start_date: "2020-01-01"
+  strategies:
+    - name: "Cross-Sectional Momentum (12M-1M)"
+      factor_name: "cross_sectional_momentum"
+      params: { lookback_period: 252, skip_period: 21, volatility_adjusted: true }
+      rebalance_frequency: 21
+    - name: "Short-Term Price Reversal (5D)"
+      factor_name: "short_term_reversal"
+      params: { lookback_period: 5 }
+      rebalance_frequency: 5
+    - name: "Rolling Z-Score Reversion (20D)"
+      factor_name: "rolling_zscore_reversion"
+      params: { window: 20 }
+      rebalance_frequency: 5
+  costs:
+    commission_bps: 1.0
+    bid_ask_spread_bps: 2.0
+    slippage_bps: 5.0
